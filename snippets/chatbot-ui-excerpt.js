@@ -1,14 +1,22 @@
 /*
- * WooSimWunKka final snapshot excerpt
- * Original: frontend/static/assets/js/chatbot.js
- * Focus: safe text formatting + NPC dock positioning + async chat integration
- * Not a standalone module. See snippets/README.md for attribution.
+ * WooSimWunKka 팀 최종 코드 발췌 (원본: frontend/static/assets/js/chatbot.js)
+ * 단독 실행용 모듈이 아니다. 구간마다 [출처] 주석으로 누가 쓴 코드인지 표시했다.
+ *
+ * 출처 판정 방법: 이 파일의 각 줄을 개인 작업 버전(9.22 챗봇 첫 버전, 9.23 NPC 패치 v2~v12)과
+ * 줄 단위로 대조했다. 개인 패치에만 있는 줄 = 본인 작성, 9.22 첫 버전에 이미 있던 줄 = 받은 기본 코드,
+ * 어느 개인 버전에도 없는 줄 = 9.29 이후 팀 저장소에서 추가된 코드(본인 작성 아님).
+ * 자세한 구분: snippets/README.md, CONTRIBUTIONS.md
  */
+(() => {
+  // ... DOM 요소 참조(dock, panel, launcher, prompt 등) 선언 생략 ...
+
   const truncate = (value, max = 58) => {
     const text = String(value || "").replace(/\s+/g, " ").trim();
     if (!text) return "";
     return text.length > max ? `${text.slice(0, max - 1)}…` : text;
   };
+  // [출처: 팀 최종 코드, 9.29 이후 추가 — 본인 작성 아님]
+  // AI 답변의 HTML 특수문자를 먼저 escape한 뒤 **굵게**와 줄바꿈만 허용한다.
   const formatAssistantText = value => {
     const escaped = String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -21,6 +29,10 @@
       .replace(/\n/g, "<br>");
   };
 
+  // [출처: 본인 작성 — 9.23 NPC 화면 패치 v2~v12]
+  // 메인 프레임 오른쪽과 브라우저 스크롤바 사이의 실제 폭을 계산해 대화창을 붙이고,
+  // 좁은 화면에서는 오른쪽 고정 배치로 되돌린다.
+  // 단, 맨 앞의 dock.dataset.moved 분기(드래그한 위치 우선)는 9.29 이후 팀 코드다.
   const positionNpcLayout = () => {
     if (panel.hidden) return;
     if (dock.dataset.moved === "1") {
@@ -78,6 +90,8 @@
     panel.style.bottom = "auto";
   };
 
+  // [출처: 9.22 챗봇 첫 버전에 있던 기본 코드(받은 코드) + 본인 9.23 패치로 일부 수정]
+  // CSRF 토큰, 메시지 추가, 타이핑 표시, Django /api/chatbot/ 비동기 호출.
   const csrfToken = () => {
     const meta = document.querySelector('meta[name="csrf-token"]');
     if (meta?.content && meta.content !== "NOTPROVIDED") return meta.content;
@@ -183,6 +197,7 @@
     }
   };
 
+  // [출처: 팀 최종 코드, 9.29 이후 추가 — 본인 작성 아님] 캐릭터 드래그 이동과 위치 저장
   launcher.addEventListener("pointerdown", beginDrag);
   launcher.addEventListener("pointermove", moveDrag);
   launcher.addEventListener("pointerup", endDrag);
@@ -191,6 +206,7 @@
     if (suppressNextClick) { suppressNextClick = false; return; }
     panel.hidden ? openPanel() : closePanel();
   });
+  // [출처: 9.22 기본 코드 + 본인 9.23 패치] 말풍선·입력창·대화 초기화 이벤트
   prompt.addEventListener("click", openPanel);
   prompt.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {

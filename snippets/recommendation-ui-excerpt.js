@@ -1,9 +1,14 @@
 /*
- * WooSimWunKka final snapshot excerpt
- * Original: frontend/static/assets/js/recommend.js
- * Focus: recommendation rendering, explainability detail, selection flow
- * Not a standalone module. See snippets/README.md for attribution.
+ * WooSimWunKka 팀 최종 코드 발췌 (원본: frontend/static/assets/js/recommend.js)
+ * 단독 실행용 모듈이 아니다. 구간마다 [출처] 주석으로 누가 쓴 코드인지 표시했다.
+ *
+ * 이 파일은 대부분 팀 코드다. 특히 점수 근거 상세 dialog, 선택 저장, 카카오맵 새 탭 전환은
+ * 9.29 이후 팀 저장소에서 추가된 코드이고 본인이 작성하지 않았다. 본인은 이 기능이 들어간
+ * 추천 화면 반영에 참여했다. 본인이 직접 쓴 코드는 snippets/README.md의 "본인 작성" 항목을 본다.
  */
+  // [출처: 9.22 팀 통합본 코드] 결과 카드·페이지 렌더링.
+  // 본인은 9.15~9.16 개인 버전에서 MOCK 데이터로 결과 카드 화면을 먼저 만들었고,
+  // 실제 추천 API 응답을 그리는 이 최종 렌더링 코드는 팀 통합본에서 다듬어졌다.
   const renderResults = (rows, notice) => {
     resultRows = rows;
     resultPage = 0;
@@ -54,6 +59,8 @@
     }
   };
 
+  // [출처: 팀 최종 코드, 9.29 이후 추가 — 본인 작성 아님]
+  // 점수 근거 상세 dialog, 선택 저장 API, 클릭 직후 빈 탭을 열어 팝업 차단을 피하는 지도 전환.
   const csrfToken = () => document.cookie.split(";").map(value => value.trim()).find(value => value.startsWith("csrftoken="))?.split("=").slice(1).join("=") || "";
 
   const scoreLabel = {
@@ -118,6 +125,8 @@
     }
   };
 
+  // [출처: 본인 v1(9.17~9.18) 입력 폼 + 9.22 팀 통합본] 종목 1개 선택 확인은 본인 v1 코드,
+  // 현재 위치 모드와 실제 추천 API 호출은 팀 통합본 코드다.
   $("#recommendForm").addEventListener("submit", async event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);

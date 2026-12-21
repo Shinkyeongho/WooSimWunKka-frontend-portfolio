@@ -47,16 +47,20 @@
 | Focus | Contribution |
 |---|---|
 | 서비스 화면 | Django Template 기반 주요 화면 구현·고도화 및 공통 UI 구성 |
-| 추천 UX | 추천 조건 입력 → 결과 카드 → 상세 근거 → 장소 선택 흐름의 Frontend 연동 |
+| 추천 UX | 추천 조건 입력 → 결과 카드 화면 구현(MOCK 단계부터), 상세 근거·장소 선택 기능의 화면 반영 참여 |
 | 설명 가능한 추천 | 점수·거리·날씨·대기질·운영정보를 사용자가 이해할 수 있도록 UI로 구조화 |
-| AI 운동 코치 `우심이` | NPC형 챗봇 UI, 메시지·추천 카드 인터랙션, Django API 연동 UI |
+| 데이터 어댑터 | `api.js`로 백엔드 완성 전 화면 흐름 검증, 회원/게스트 저장 데이터 분리 |
+| 추천 범위 검증 | 서버 세션 프로필 기준 지역 필터와 Django 회귀 테스트 |
+| AI 운동 코치 `우심이` | NPC형 챗봇 화면과 배치(메인 프레임 옆 폭 계산), 말풍선, 접이식 추천 질문 |
 | 캐릭터 경험 | 캐릭터·미니룸 기반 인터랙션과 서비스 톤앤매너 유지 |
 | 데이터 출처 UI | 공공데이터 출처를 서비스 화면에서 인지할 수 있도록 구성 |
+| 배포 | Render 배포 점검 가이드 작성, 배포 진행(팀원 계정 사용) |
 | 발표자료 | 프로젝트 핵심 흐름과 구현 결과를 시연·발표 관점으로 구조화 |
 
 > [!IMPORTANT]
 > **Contribution boundary**  
 > 추천 점수 계산, 데이터 수집·정제·파이프라인, DB 구축, OpenAI 서버 호출 로직은 **Team implementation**입니다.  
+> 추천 상세 dialog, 선택 저장 후 지도 새 탭 전환, AI 답변 escape 처리, 캐릭터 드래그 위치 저장도 팀원이 작성한 코드이며, 저는 이 기능이 들어간 화면을 반영하는 쪽으로 참여했습니다.  
 > 이 포트폴리오는 해당 기능을 사용자가 이해하고 조작할 수 있도록 연결한 **Frontend 구현·연동 경험**을 중심으로 설명합니다.
 
 자세한 역할 구분: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md)
@@ -105,7 +109,7 @@ Frontend 공동 개발 중 저는 **서비스 화면·추천 결과 표현·AI �
 | Server rendering | Django Template | 사용자/세션 context를 화면에 연결 |
 | API integration | Fetch API, JSON, CSRF | 추천·친구·기록·챗봇 API와 UI 연결 |
 | Location | Geolocation API | 현재 위치 조회 및 오류 UX |
-| UI state | DOM, localStorage, server state | 챗봇 위치, 방 배치, 프로필/추천 상태 표현 |
+| UI state | DOM, localStorage, server state | 방 배치, 회원/게스트 저장 데이터, 프로필/추천 상태 표현 |
 | Collaboration | GitHub, Notion | 협업·문서화·발표 준비 |
 
 팀 전체 기술 스택에는 Django, Supabase(PostgreSQL/PostGIS), 공공데이터 API, BeautifulSoup, OpenAI API 등이 포함됩니다. 이 저장소에서는 **제가 면접에서 책임 있게 설명할 수 있는 Frontend 연결 지점**을 중심으로 다룹니다.
@@ -119,7 +123,7 @@ Frontend 공동 개발 중 저는 **서비스 화면·추천 결과 표현·AI �
 | Decision | Why | Trade-off / Next step |
 |---|---|---|
 | **Django Template + Vanilla JavaScript** | 제한된 프로젝트 기간 안에서 Django의 사용자·세션 context와 빠르게 연결하고, 별도 SPA 레이어 없이 서비스 화면을 완성하기 위해 사용했습니다. | 구현 속도에는 유리했지만 기능이 늘면서 상태·DOM 로직이 커졌습니다. 재개발한다면 ES Module과 공통 component 구조로 분리하고 싶습니다. |
-| **Server state와 localStorage 역할 분리** | 추천 결과·운동 기록처럼 서비스의 기준이 되는 데이터는 서버 상태를 사용하고, NPC 위치처럼 서버 저장이 필요 없는 UI 선호는 `localStorage`에 보존했습니다. | UI 상태가 늘어나면 브라우저 상태와 서버 상태의 경계가 복잡해질 수 있어 명시적인 상태 관리 규칙이 필요합니다. |
+| **Server state와 localStorage 역할 분리** | 백엔드가 준비되기 전에는 `api.js` 어댑터와 `localStorage`(회원/게스트 키 분리)로 화면 흐름을 먼저 검증했고, 화면 코드는 어댑터 메서드만 부르게 해 나중에 메서드 안쪽만 API 호출로 바꾸도록 했습니다. 최종본에서는 방 배치·운동량·친구가 서버 API로 옮겨졌습니다. | UI 상태가 늘어나면 브라우저 상태와 서버 상태의 경계가 복잡해질 수 있어 명시적인 상태 관리 규칙이 필요합니다. |
 | **추천 점수보다 설명 가능성을 우선한 UI** | 높은 점수만 보여주면 사용자가 추천 이유를 이해하기 어렵다고 판단해 거리·날씨·대기질·운영정보를 근거로 분리해 표현했습니다. | 정보가 많아질수록 화면 밀도가 높아지므로 핵심 근거의 우선순위와 progressive disclosure가 중요합니다. |
 
 ---
@@ -181,11 +185,15 @@ sequenceDiagram
 
 ![추천 상세](docs/screenshots/05-recommendation-detail.jpg)
 
-### 구현에서 중요하게 본 부분
+### 최종 코드에서 확인한 부분
 
 `recommend.js`는 화면에 서버 값을 넣을 때 `escapeHtml()`을 사용하고, 결과가 없거나 API 호출이 실패했을 때도 **빈 화면이 아니라 원인을 설명하는 상태 UI**를 표시합니다.
 
-또한 시설 선택 시 서버 저장이 끝난 뒤 지도를 열면 브라우저 팝업 차단에 걸릴 수 있어, 클릭 직후 빈 탭을 먼저 열고 저장 성공 후 지도 URL로 전환하는 흐름을 사용했습니다.
+시설 선택 시에는 서버 저장이 끝난 뒤 지도를 열면 브라우저 팝업 차단에 걸릴 수 있어, 클릭 직후 빈 탭을 먼저 열고 저장 성공 후 지도 URL로 전환합니다.
+
+> [!NOTE]
+> **작성 범위**  
+> 상세 근거 dialog와 선택 저장·지도 새 탭 전환 코드는 팀원이 작성했습니다. 저는 결과 카드 화면을 MOCK 데이터 단계부터 만들었고, 이 기능들이 들어간 추천 화면을 반영하는 쪽으로 참여했습니다. 구간별 출처는 [`snippets/README.md`](snippets/README.md)에 표시했습니다.
 
 관련 코드 리뷰:
 - [`snippets/recommendation-ui-excerpt.js`](snippets/recommendation-ui-excerpt.js)
@@ -210,15 +218,19 @@ AI 기능을 별도 페이지로 분리하면 사용자가 추천 화면을 보�
 - 추천 시설을 채팅 안의 compact card로 표현
 - typing indicator 제공
 - 캐릭터 pose를 대화 상태에 따라 변경
-- 캐릭터를 직접 드래그하면 위치를 `localStorage`에 보존
+- 캐릭터를 직접 드래그하면 위치를 `localStorage`에 보존 *(팀원 코드)*
 - 넓은 화면에서는 메인 페이지 오른쪽 경계와 브라우저 우측 경계 사이 공간을 계산해 패널 배치
 - 좁은 화면에서는 우측 고정형으로 fallback
+
+이 가운데 제가 09.23 NPC 화면 패치로 만든 부분은 **캐릭터형 launcher·teaser 말풍선, 접이식 추천 질문, pose 변화, 넓은/좁은 화면별 대화창 배치**입니다. 패널 open/close, 메시지·추천 카드, typing indicator는 09.22 챗봇 첫 버전에 있던 기능이고, 드래그 위치 저장은 이후 팀원이 추가했습니다.
 
 ![AI 운동 코치](docs/screenshots/06-ai-coach.png)
 
 ### 안전한 출력 처리
 
 AI 응답을 그대로 `innerHTML`에 넣지 않고 먼저 HTML special character를 escape한 뒤, 제한된 `**bold**`와 줄바꿈만 변환하는 방식으로 출력합니다.
+
+이 escape 함수는 팀원이 최종 단계에서 추가한 코드입니다. 09.22 첫 버전과 제 09.23 패치까지는 메시지를 `textContent`로 넣었고, 최종본에서 굵게·줄바꿈을 허용하려고 escape 후 `innerHTML`로 넣는 방식으로 바뀌었습니다.
 
 관련 코드 리뷰:
 - [`snippets/chatbot-ui-excerpt.js`](snippets/chatbot-ui-excerpt.js)
@@ -309,8 +321,9 @@ Frontend에서는 다음 경험이 하나의 톤으로 보이도록 연결했습
 |---|---|---|---|
 | 공통 서비스 화면/Navigation | 화면 구현·UI 구성·고도화 | Django context/route | **Frontend 공동 담당** |
 | 추천 조건 입력 | form UX, 현재 위치 UI, 상태 표현 | 추천 API/DB 조회 | **My frontend focus** |
-| 추천 결과/상세 | 카드·근거·상세 UI, 선택 interaction | 점수 계산·환경/안전 데이터 | **My frontend focus** |
-| AI 코치 | NPC UI, 대화 interaction, browser API integration | OpenAI/처방 DB/server context | **Frontend + Backend 협업** |
+| 데이터 어댑터·지역 필터 | `api.js`, 세션 프로필 기준 추천 범위와 Django 테스트 | 이후 서버 API 전환 | **My frontend focus** |
+| 추천 결과/상세 | 결과 카드·근거 화면(MOCK 단계부터), 상세·선택 기능의 화면 반영 참여 | 점수 계산·환경/안전 데이터, 상세 dialog·선택 저장·지도 전환 코드 | **Frontend 공동 담당** |
+| AI 코치 | NPC 화면·배치, 말풍선, 접이식 추천 질문 | OpenAI/처방 DB/server context, 답변 escape, 드래그 위치 저장 | **Frontend + Backend 협업** |
 | 운동방/캐릭터 | 인터랙션·시각 구성·상태 표현 | 저장/레벨 계산 API | **Frontend 공동 담당** |
 | 친구 화면 | 조회/요청/상태 UI | friendship API/model | **Frontend 공동 담당** |
 | 데이터 파이프라인 | UI에서 결과·출처 표현 | 수집·정제·DQ·적재 | **Team implementation** |

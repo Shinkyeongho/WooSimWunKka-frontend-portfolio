@@ -13,9 +13,11 @@ AI 코치를 **게임 NPC처럼 페이지 오른쪽에 상주**시키고, 넓은
 - launcher / teaser / panel로 상태 분리
 - wide viewport: `shellRect.right`부터 scrollbar 직전까지 실제 폭 계산
 - narrow viewport: fixed width fallback
-- draggable dock + localStorage persistence
+- draggable dock + localStorage persistence *(팀원 코드)*
 - typing indicator, quick prompt, recommendation card
-- assistant text HTML escape 후 제한된 formatting 적용
+- assistant text HTML escape 후 제한된 formatting 적용 *(팀원 코드)*
+
+> 작성 범위: launcher/teaser 분리, wide/narrow viewport 배치 계산, 접이식 추천 질문은 제가 2026.09.23 NPC 화면 패치(v2~v12)로 만든 부분입니다. 메시지·typing·추천 카드는 09.22 챗봇 첫 버전에 있던 기능이고, 드래그 위치 저장과 답변 escape는 이후 팀원이 추가했습니다.
 
 ## Result
 
