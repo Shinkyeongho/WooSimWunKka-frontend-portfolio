@@ -50,7 +50,7 @@
 | 추천 UX | 추천 조건 입력 → 결과 카드 화면 구현(MOCK 단계부터), 상세 근거·장소 선택 기능의 화면 반영 참여 |
 | 설명 가능한 추천 | 점수·거리·날씨·대기질·운영정보를 사용자가 이해할 수 있도록 UI로 구조화 |
 | 데이터 어댑터 | `api.js`로 백엔드 완성 전 화면 흐름 검증, 회원/게스트 저장 데이터 분리 |
-| 추천 범위 검증 | 서버 세션 프로필 기준 지역 필터와 Django 회귀 테스트 |
+| 추천 범위 검증 | 서버 세션 프로필 기준 지역 필터와 Django 테스트 15개 작성(작성 시점 폼 기준 통과) |
 | AI 운동 코치 `우심이` | NPC형 챗봇 화면과 배치(메인 프레임 옆 폭 계산), 말풍선, 접이식 추천 질문 |
 | 캐릭터 경험 | 캐릭터·미니룸 기반 인터랙션과 서비스 톤앤매너 유지 |
 | 데이터 출처 UI | 공공데이터 출처를 서비스 화면에서 인지할 수 있도록 구성 |
@@ -321,7 +321,7 @@ Frontend에서는 다음 경험이 하나의 톤으로 보이도록 연결했습
 |---|---|---|---|
 | 공통 서비스 화면/Navigation | 화면 구현·UI 구성·고도화 | Django context/route | **Frontend 공동 담당** |
 | 추천 조건 입력 | form UX, 현재 위치 UI, 상태 표현 | 추천 API/DB 조회 | **My frontend focus** |
-| 데이터 어댑터·지역 필터 | `api.js`, 세션 프로필 기준 추천 범위와 Django 테스트 | 이후 서버 API 전환 | **My frontend focus** |
+| 데이터 어댑터·지역 필터 | `api.js`, 세션 프로필 기준 추천 범위와 Django 테스트(작성 시점 폼 기준) | 이후 서버 API 전환, 프로필 입력 폼 변경 | **My frontend focus** |
 | 추천 결과/상세 | 결과 카드·근거 화면(MOCK 단계부터), 상세·선택 기능의 화면 반영 참여 | 점수 계산·환경/안전 데이터, 상세 dialog·선택 저장·지도 전환 코드 | **Frontend 공동 담당** |
 | AI 코치 | NPC 화면·배치, 말풍선, 접이식 추천 질문 | OpenAI/처방 DB/server context, 답변 escape, 드래그 위치 저장 | **Frontend + Backend 협업** |
 | 운동방/캐릭터 | 인터랙션·시각 구성·상태 표현 | 저장/레벨 계산 API | **Frontend 공동 담당** |
@@ -404,7 +404,7 @@ WooSimWunKka-Frontend-Portfolio/
 - Python source compile check: **PASS**
 - JavaScript syntax check (`node --check`): **PASS**
 - Secret literal scan: **실제 API Key / DB URL / Token 값 미포함 확인**
-- Automated unit/E2E test suite: **최종 프로젝트에는 미도입** — Playwright 기반 핵심 사용자 Flow 테스트를 다음 개선 과제로 정의
+- Automated unit/E2E test suite: **최종 프로젝트에는 미도입** (데모 API용 Django 테스트 파일 1개는 있으나, 최종본에서 프로필 폼이 바뀐 뒤 함께 갱신하지 못했습니다) — Playwright 기반 핵심 사용자 Flow 테스트를 다음 개선 과제로 정의
 
 </details>
 

@@ -9,7 +9,7 @@
 | File | Original source | 근거 | What it demonstrates |
 |---|---|---|---|
 | `api-adapter-excerpt.js` | `frontend/static/assets/js/api.js` | 개인 v18(09.18)과 최종본이 바이트 동일 | 백엔드 완성 전 화면 검증용 데이터 어댑터, 회원/게스트 저장 키 분리, 서버 API로 바꿀 자리 |
-| `profile-region-test-excerpt.py` | `frontend/profile_demo.py`, `frontend/test_profile_region.py` | 개인 profile_region_patch(09.14)와 최종본이 바이트 동일 | 요청 값이 아니라 서버 세션 프로필로 추천 범위를 정하고 Django 테스트로 고정 |
+| `profile-region-test-excerpt.py` | `frontend/profile_demo.py`, `frontend/test_profile_region.py` | 개인 profile_region_patch(09.14)와 최종본이 바이트 동일 | 요청 값이 아니라 서버 세션 프로필로 추천 범위를 정하는 규칙과 그 Django 테스트(작성 시점 폼 기준 15개 통과) |
 
 ## 2. 팀 최종 코드 발췌 (구간별 출처 표시)
 
