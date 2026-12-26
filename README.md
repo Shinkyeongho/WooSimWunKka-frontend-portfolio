@@ -11,6 +11,7 @@
   <a href="#5-technical-decisions--trade-offs">Tech Decisions</a> ·
   <a href="#6-frontend-flow">Frontend Flow</a> ·
   <a href="#13-contribution-matrix">Contribution Matrix</a> ·
+  <a href="docs/refactoring.md">Refactoring</a> ·
   <a href="https://github.com/encore-ai-campus/mlo-02-p1-team3">Team Repository</a>
 </p>
 
@@ -50,7 +51,7 @@
 | 추천 UX | 추천 조건 입력 → 결과 카드 화면 구현(MOCK 단계부터), 상세 근거·장소 선택 기능의 화면 반영 참여 |
 | 설명 가능한 추천 | 점수·거리·날씨·대기질·운영정보를 사용자가 이해할 수 있도록 UI로 구조화 |
 | 데이터 어댑터 | `api.js`로 백엔드 완성 전 화면 흐름 검증, 회원/게스트 저장 데이터 분리 |
-| 추천 범위 검증 | 서버 세션 프로필 기준 지역 필터와 Django 테스트 15개 작성(작성 시점 폼 기준 통과) |
+| 추천 범위 검증 | 서버 세션 프로필 기준 지역 필터와 Django 테스트 15개 작성(작성 시점 폼 기준 통과, 최종본에서 실패하던 9개는 2026.12에 수정) |
 | AI 운동 코치 `우심이` | NPC형 챗봇 화면과 배치(메인 프레임 옆 폭 계산), 말풍선, 접이식 추천 질문 |
 | 캐릭터 경험 | 캐릭터·미니룸 기반 인터랙션과 서비스 톤앤매너 유지 |
 | 데이터 출처 UI | 공공데이터 출처를 서비스 화면에서 인지할 수 있도록 구성 |
@@ -122,8 +123,8 @@ Frontend 공동 개발 중 저는 **서비스 화면·추천 결과 표현·AI �
 
 | Decision | Why | Trade-off / Next step |
 |---|---|---|
-| **Django Template + Vanilla JavaScript** | 제한된 프로젝트 기간 안에서 Django의 사용자·세션 context와 빠르게 연결하고, 별도 SPA 레이어 없이 서비스 화면을 완성하기 위해 사용했습니다. | 구현 속도에는 유리했지만 기능이 늘면서 상태·DOM 로직이 커졌습니다. 재개발한다면 ES Module과 공통 component 구조로 분리하고 싶습니다. |
-| **Server state와 localStorage 역할 분리** | 백엔드가 준비되기 전에는 `api.js` 어댑터와 `localStorage`(회원/게스트 키 분리)로 화면 흐름을 먼저 검증했고, 화면 코드는 어댑터 메서드만 부르게 해 나중에 메서드 안쪽만 API 호출로 바꾸도록 했습니다. 최종본에서는 방 배치·운동량·친구가 서버 API로 옮겨졌습니다. | UI 상태가 늘어나면 브라우저 상태와 서버 상태의 경계가 복잡해질 수 있어 명시적인 상태 관리 규칙이 필요합니다. |
+| **Django Template + Vanilla JavaScript** | 제한된 프로젝트 기간 안에서 Django의 사용자·세션 context와 빠르게 연결하고, 별도 SPA 레이어 없이 서비스 화면을 완성하기 위해 사용했습니다. | 구현 속도에는 유리했지만 기능이 늘면서 상태·DOM 로직이 커졌습니다. 프로젝트가 끝난 뒤 [ES Module로 나눴고](docs/refactoring.md), 공통 component 정리는 남아 있습니다. |
+| **Server state와 localStorage 역할 분리** | 백엔드가 준비되기 전에는 `api.js` 어댑터와 `localStorage`(회원/게스트 키 분리)로 화면 흐름을 먼저 검증했고, 화면 코드는 어댑터 메서드만 부르게 해 나중에 메서드 안쪽만 API 호출로 바꾸도록 했습니다. 최종본에서는 방 배치·운동량·친구가 서버 API로 옮겨졌습니다. 2026.12에는 저장 위치와 추천 방법을 [밖에서 넣어 주는 구조](docs/refactoring.md#데이터-출입구)로 정리했습니다. | UI 상태가 늘어나면 브라우저 상태와 서버 상태의 경계가 복잡해질 수 있어 명시적인 상태 관리 규칙이 필요합니다. |
 | **추천 점수보다 설명 가능성을 우선한 UI** | 높은 점수만 보여주면 사용자가 추천 이유를 이해하기 어렵다고 판단해 거리·날씨·대기질·운영정보를 근거로 분리해 표현했습니다. | 정보가 많아질수록 화면 밀도가 높아지므로 핵심 근거의 우선순위와 progressive disclosure가 중요합니다. |
 
 ---
@@ -333,6 +334,19 @@ Frontend에서는 다음 경험이 하나의 톤으로 보이도록 연결했습
 
 ---
 
+## 프로젝트가 끝난 뒤 — 코드 리팩토링 (2026.12)
+
+15번에 적은 구조 개선 가운데 일부를 프로젝트가 끝난 뒤 진행했습니다. 코드 작성과 시험 실행에는 Claude를 사용했습니다.
+
+| 저장소 | 정리한 것 | 확인한 방법 |
+|---|---|---|
+| 이 저장소 [`src/`](src/) | 직접 작성한 데이터 어댑터와 AI 코치 대화창 배치 계산. 저장 위치와 추천 방법을 바꿔 끼울 수 있게 정리 | 원본과 같은 결과인지 비교하는 시험을 포함한 자동 시험 22개 |
+| [WooSimWunKka](https://github.com/Shinkyeongho/WooSimWunKka) | 팀이 함께 만든 서비스 전체. 화면 스크립트를 ES Module 45개로 나누고 문제 8가지 수정 | 원본과의 비교, 자동 시험 71개 |
+
+기준과 확인한 내용은 [`docs/refactoring.md`](docs/refactoring.md)에 정리했습니다. 팀원이 만든 코드는 구조를 정리한 것이며, 제 구현으로 주장하지 않습니다.
+
+---
+
 ## 14. What I learned
 
 > **기술적 완성도는 사용자가 그 기능을 이해하고 사용할 수 있을 때 비로소 서비스 가치로 전달된다는 점을 배웠습니다.**
@@ -347,25 +361,26 @@ Frontend에서는 다음 경험이 하나의 톤으로 보이도록 연결했습
 
 ## 15. What I would improve next
 
-최종 결과물을 다시 개발한다면 다음 순서로 고도화하고 싶습니다.
+체크한 항목은 2026.12 [리팩토링](docs/refactoring.md)에서 진행했고, 나머지는 앞으로 고도화하고 싶은 부분입니다.
 
 ### Frontend architecture
-- 하나의 큰 JS 파일에 있는 상태/DOM 로직을 ES Module 단위로 분리
-- 공통 UI component와 design token 정리
-- 중복/legacy template 제거 및 화면별 책임 분리
-- API response schema validation 계층 추가
+- [x] 하나의 큰 JS 파일에 있는 상태/DOM 로직을 ES Module 단위로 분리
+- [x] 중복 template 제거 및 화면별 책임 분리
+- [ ] 공통 UI component와 design token 정리
+- [ ] API response schema validation 계층 추가
 
 ### Quality
-- Playwright 기반 E2E 테스트: 추천 → 상세 → 선택 → 지도, 챗봇 open/send/clear
-- Lighthouse/Web Vitals로 성능과 접근성 기준 수치화
-- keyboard navigation, focus management, reduced-motion 등 접근성 강화
+- [x] 코드를 올릴 때마다 자동 시험 실행 (운동방·친구 화면의 Playwright 시험 5개 포함)
+- [ ] Playwright 기반 E2E 테스트 확대: 추천 → 상세 → 선택 → 지도, 챗봇 open/send/clear
+- [ ] Lighthouse/Web Vitals로 성능과 접근성 기준 수치화
+- [ ] keyboard navigation, focus management, reduced-motion 등 접근성 강화
 
 ### Product
-- 추천 카드에서 “이 추천이 도움 됐나요?” feedback 수집
-- 실제 경로 API를 이용해 거리×20분 추정 대신 이동시간 정확도 향상
-- 운영 공지의 **출처/확인 시각/신뢰도**를 UI에 함께 표시
-- AI 답변 streaming, 요청 취소, retry 상태를 추가해 체감 응답성 개선
-- 모바일/PWA 경험과 운동 알림으로 재방문 흐름 강화
+- [ ] 추천 카드에서 “이 추천이 도움 됐나요?” feedback 수집
+- [ ] 실제 경로 API를 이용해 거리×20분 추정 대신 이동시간 정확도 향상
+- [ ] 운영 공지의 **출처/확인 시각/신뢰도**를 UI에 함께 표시
+- [ ] AI 답변 streaming, 요청 취소, retry 상태를 추가해 체감 응답성 개선
+- [ ] 모바일/PWA 경험과 운동 알림으로 재방문 흐름 강화
 
 상세 계획: [`IMPROVEMENT_ROADMAP.md`](IMPROVEMENT_ROADMAP.md)
 
@@ -386,8 +401,13 @@ WooSimWunKka-Frontend-Portfolio/
 │   ├── screenshots/             # 최종 서비스 화면
 │   ├── slides/                  # 발표 협업 산출물
 │   ├── architecture/            # 실제 구현 기반 흐름도
-│   └── case-studies/            # 문제 → 판단 → 구현 → 배움
-└── snippets/                    # Frontend 구현 이해를 위한 코드 발췌
+│   ├── case-studies/            # 문제 → 판단 → 구현 → 배움
+│   └── refactoring.md           # 프로젝트가 끝난 뒤의 리팩토링 기록
+├── snippets/                    # Frontend 구현 이해를 위한 코드 발췌
+├── src/                         # 직접 작성한 코드를 다시 정리한 것
+│   ├── data/                    # 데이터 어댑터
+│   └── coach/                   # AI 코치 대화창 배치
+└── tests/                       # 원본과 같은 결과인지 비교하는 시험
 ```
 
 </details>
@@ -404,7 +424,8 @@ WooSimWunKka-Frontend-Portfolio/
 - Python source compile check: **PASS**
 - JavaScript syntax check (`node --check`): **PASS**
 - Secret literal scan: **실제 API Key / DB URL / Token 값 미포함 확인**
-- Automated unit/E2E test suite: **최종 프로젝트에는 미도입** (데모 API용 Django 테스트 파일 1개는 있으나, 최종본에서 프로필 폼이 바뀐 뒤 함께 갱신하지 못했습니다) — Playwright 기반 핵심 사용자 Flow 테스트를 다음 개선 과제로 정의
+- Automated unit/E2E test suite: **최종 프로젝트에는 미도입** (데모 API용 Django 테스트 파일 1개는 있었으나, 최종본에서 프로필 폼이 바뀐 뒤 함께 갱신하지 못했습니다)
+- 2026.12 리팩토링에서 추가: 이 저장소의 `src/` 시험 22개, WooSimWunKka의 시험 71개. 두 저장소 모두 코드를 올릴 때마다 GitHub Actions가 실행합니다.
 
 </details>
 

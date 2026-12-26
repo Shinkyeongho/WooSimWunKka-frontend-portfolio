@@ -8,6 +8,8 @@
  * 그래서 API가 생기면 메서드 내부만 fetch 호출로 바꾸면 된다(교체 방법은 개인 버전의 BACKEND_HANDOFF.md에 적었다).
  * 최종본에서는 방 배치·운동량·친구가 실제로 서버 API로 옮겨졌다.
  *
+ * 다시 정리한 코드는 src/data/에, 생략하지 않은 원본은 tests/original/api.js에 있다.
+ *
  * 단독 실행용 모듈이 아니다. 샘플 데이터 목록(defaultProfile, friendDirectory 등)은 생략했다.
  */
 (() => {

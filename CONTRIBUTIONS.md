@@ -30,7 +30,7 @@
 |---|---|---|---|---|
 | 공통 Layout | profile rail, topbar, bookmark navigation, 공통 CSS | UI 구성·고도화 (`base.css` 개인 버전과 동일) | Django context, auth | 높음 |
 | 데이터 어댑터 | `api.js`, 회원/게스트 저장 키 분리 | 설계·구현 (개인 v18과 동일) | 이후 서버 API 전환 | 높음 |
-| 프로필 지역 필터 | 세션 프로필 기준 추천 범위, Django 테스트 15개 | 구현 (`profile_demo.py`, `test_profile_region.py` 개인 버전과 동일) | 이후 프로필 입력 폼 변경 | 높음 |
+| 프로필 지역 필터 | 세션 프로필 기준 추천 범위, Django 테스트 15개 | 구현 (`profile_demo.py`, `test_profile_region.py` 개인 버전과 동일), 폼 변경 뒤 실패하던 시험 수정(2026.12) | 이후 프로필 입력 폼 변경 | 높음 |
 | HOME | 운동방, quick recommendation, 기록/레벨 상태, 친구 한마디 | 화면/interaction 공동 구현 | 기록 API, 레벨 계산, room state 저장 | 높음 |
 | 추천 Form | 지역/GPS mode, 종목, 시간, 이동수단 입력 | Frontend UX·상태 처리 | 추천 API/DB | 높음 |
 | 추천 결과 | score, reasons, operation notice, paging | 결과 카드 화면(MOCK 단계부터) | 추천 점수 산출, 실제 API 응답 렌더링 정리 | 중~높음 |
@@ -43,6 +43,7 @@
 | 방 꾸미기 | drag/drop, item/skin UI, level lock 표현 | Frontend interaction 공동 구현 | server persistence/level API | 중~높음 |
 | 공공데이터 출처 | 5개 기관 data provenance ribbon | UI 표현/링크 구성 | 실제 데이터 수집 | 높음 |
 | 배포 | Render, gunicorn, WhiteNoise | 배포 점검 가이드 작성, 배포 진행(팀원 계정 사용) | 배포 계정, 설정 파일 | 높음 |
+| 리팩토링(2026.12) | 직접 작성한 코드 2개(이 저장소 `src/`), 서비스 전체 구조 정리와 문제 8가지 수정(WooSimWunKka) | 구조 정리·시험 추가 (Claude 사용) | 정리하기 전의 팀 코드 | 명확 |
 | 발표자료 | 문제→데이터→추천→파이프라인→결과 시각화 | 자료 구성 공동 담당 | 팀 기술 내용 검토 | 높음 |
 | 데이터 파이프라인 | RAW/PROCESSED/DQ/Scheduler | **내 구현으로 주장하지 않음** | 데이터 엔지니어링 담당 | 명확 |
 | 추천 알고리즘 | 규칙 기반 score | **내 구현으로 주장하지 않음** | Backend/팀 | 명확 |
@@ -56,7 +57,7 @@
 ### 적절한 표현
 
 - “백엔드가 준비되기 전에 `api.js` 어댑터로 화면 흐름을 먼저 검증했고, API가 생기면 메서드 안쪽만 바꾸도록 설계했습니다.”
-- “추천 범위는 요청 값이 아니라 서버 세션의 프로필로 정하고, 이를 확인하는 Django 테스트 15개를 작성했습니다. 작성 시점 폼 기준으로는 모두 통과하지만, 최종본에서 프로필 입력 폼이 바뀐 뒤 테스트를 함께 갱신하지 못해 9개가 실패합니다. 폼 변경과 테스트 갱신을 함께 확인하는 CI가 없었던 것이 한계입니다.”
+- “추천 범위는 요청 값이 아니라 서버 세션의 프로필로 정하고, 이를 확인하는 Django 테스트 15개를 작성했습니다. 작성 시점 폼 기준으로는 모두 통과하지만, 최종본에서 프로필 입력 폼이 바뀐 뒤 테스트를 함께 갱신하지 못해 9개가 실패했습니다. 폼 변경과 테스트 갱신을 함께 확인하는 CI가 없었던 것이 한계였고, 프로젝트가 끝난 뒤 9개를 고치고 코드를 올릴 때마다 시험하는 CI를 추가했습니다.”
 - “AI 코치 **NPC 화면과 배치**를 구현했고, 서버 로직은 팀원 코드에 화면을 연결했습니다.”
 - “프론트엔드 2명이 공동 담당했고, 저는 특히 **서비스 화면 구성, 추천 결과 표현, 캐릭터 기반 UI와 발표자료**에 집중했습니다.”
 
@@ -66,6 +67,7 @@
 - “공공데이터 파이프라인을 제가 구축했습니다.”
 - “AI 운동처방 시스템을 제가 전부 개발했습니다.”
 - “Frontend 전체를 혼자 만들었습니다.”
+- “팀원이 만든 추천 상세, 백엔드, 파이프라인을 제가 만들었습니다.” (구조를 정리한 것과 만든 것은 다릅니다)
 - “추천 상세 팝업과 지도 새 탭 전환(팝업 차단 회피)을 제가 구현했습니다.”
 - “AI 답변 escape 처리와 캐릭터 드래그 위치 저장을 제가 구현했습니다.”
 
@@ -75,9 +77,9 @@
 
 면접에서 코드 질문을 받으면 다음 순서로 설명하는 것이 좋습니다.
 
-1. `snippets/api-adapter-excerpt.js` — 화면과 데이터 출처 분리, 회원/게스트 저장 키 분리 (본인 작성)
-2. `snippets/profile-region-test-excerpt.py` — 세션 기준 추천 범위와 Django 테스트 (본인 작성, 최종본 폼 변경 후 미갱신)
-3. `snippets/chatbot-ui-excerpt.js`의 `positionNpcLayout` — 메인 프레임과 스크롤바 사이 폭 계산 (본인 작성 구간)
+1. `snippets/api-adapter-excerpt.js` → `src/data/app_data.js` — 화면과 데이터 출처 분리, 회원/게스트 저장 키 분리 (본인 작성). 정리한 뒤에는 저장 위치와 추천 방법을 밖에서 넣어 줌
+2. `snippets/profile-region-test-excerpt.py` — 세션 기준 추천 범위와 Django 테스트 (본인 작성, 최종본 폼 변경 뒤 실패하던 9개는 2026.12에 수정)
+3. `snippets/chatbot-ui-excerpt.js`의 `positionNpcLayout` → `src/coach/panel_layout.js` — 메인 프레임과 스크롤바 사이 폭 계산 (본인 작성 구간). 정리한 뒤에는 계산과 화면 조작을 나눔
 4. `snippets/recommendation-ui-excerpt.js` — 입력 → 카드 → 상세 → 결정 흐름. 상세·결정 코드는 팀원 코드이므로 동작 원리만 설명
 
 `snippets/README.md`에 파일별로 본인 작성 구간과 팀 코드 구간을 표시했습니다.

@@ -9,7 +9,7 @@
 | File | Original source | 근거 | What it demonstrates |
 |---|---|---|---|
 | `api-adapter-excerpt.js` | `frontend/static/assets/js/api.js` | 개인 v18(09.18)과 최종본이 바이트 동일 | 백엔드 완성 전 화면 검증용 데이터 어댑터, 회원/게스트 저장 키 분리, 서버 API로 바꿀 자리 |
-| `profile-region-test-excerpt.py` | `frontend/profile_demo.py`, `frontend/test_profile_region.py` | 개인 profile_region_patch(09.14)와 최종본이 바이트 동일 | 요청 값이 아니라 서버 세션 프로필로 추천 범위를 정하는 규칙과 그 Django 테스트(작성 시점 폼 기준 15개 통과) |
+| `profile-region-test-excerpt.py` | `frontend/profile_demo.py`, `frontend/test_profile_region.py` | 개인 profile_region_patch(09.14)와 최종본이 바이트 동일 | 요청 값이 아니라 서버 세션 프로필로 추천 범위를 정하는 규칙과 그 Django 테스트(작성 시점 폼 기준 15개 통과, 최종본에서 실패하던 9개는 2026.12에 수정) |
 
 ## 2. 팀 최종 코드 발췌 (구간별 출처 표시)
 
@@ -22,7 +22,19 @@
 
 추천 상세 dialog와 지도 새 탭 전환은 제가 작성한 코드가 아닙니다. 저는 이 기능이 들어간 추천 화면을 반영하는 쪽으로 참여했고, 면접에서는 동작 원리만 설명합니다.
 
-## 3. Contribution boundary
+## 3. 정리한 뒤의 코드 (2026.12)
+
+발췌는 프로젝트가 끝났을 때의 모습 그대로 두고, 다시 정리한 코드는 따로 두었습니다. 팀 코드는 구조만 정리한 것이고 처음 만든 사람은 위의 표와 같습니다. 자세한 내용은 [`../docs/refactoring.md`](../docs/refactoring.md)에 있습니다.
+
+| 발췌 | 이 저장소 | 서비스에서 쓰는 코드 (WooSimWunKka) |
+|---|---|---|
+| `api-adapter-excerpt.js` | [`src/data/`](../src/data/) | [`data/api.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/data/api.js), [`data/labels.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/data/labels.js), [`data/samples.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/data/samples.js) |
+| `profile-region-test-excerpt.py` | 없음 | [`demo/views.py`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/demo/views.py), [`demo/catalog.py`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/demo/catalog.py), [`tests/test_profile_region.py`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/tests/test_profile_region.py) |
+| `chatbot-ui-excerpt.js` | [`src/coach/panel_layout.js`](../src/coach/panel_layout.js) (대화창 배치만) | [`coach/chat.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/coach/chat.js), [`coach/messages.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/coach/messages.js), [`coach/panel_layout.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/coach/panel_layout.js), [`coach/dock.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/coach/dock.js), [`coach/teaser.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/coach/teaser.js) |
+| `recommendation-ui-excerpt.js` | 없음 | [`recommend/results.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/recommend/results.js), [`recommend/detail.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/recommend/detail.js), [`recommend/choose.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/recommend/choose.js), [`pages/recommend.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/pages/recommend.js) |
+| `data-and-ai-ui-excerpt.html`, `chatbot-and-data-ribbon.css` | 없음 | 바꾸지 않음 |
+
+## 4. Contribution boundary
 
 최종 팀 README는 Frontend 구현을 **신경호·류지예**, AI 챗봇 구현을 **김형준·프론트엔드**로 기록합니다. 이 발췌본은 원본 파일 전체의 단독 작성 증거가 아닙니다. 자세한 구분은 [`../CONTRIBUTIONS.md`](../CONTRIBUTIONS.md)를 봅니다.
 

@@ -2,15 +2,18 @@
 
 최종 프로젝트를 포트폴리오 관점에서 다시 개발한다면, 기능을 더 많이 넣기보다 **Frontend 구조·품질·측정 가능성**을 먼저 개선하고 싶습니다.
 
+> **2026.12 진행 상황**: 1-1(모듈 분리)과 1-3(template 정리)을 진행했고, 6(자동 시험)은 일부를 시작했습니다. 항목마다 남은 것을 적었습니다. 기록은 [`docs/refactoring.md`](docs/refactoring.md)에 있습니다.
+
 ## 1. 단기 — Frontend 구조 개선
 
-### 1-1. JavaScript module 분리
-현재는 화면별 IIFE와 `window.USIMUNKKA` 전역 객체를 통해 기능을 공유합니다. 빠른 프로젝트에는 실용적이지만 기능이 늘수록 상태 추적이 어려워질 수 있습니다.
+### 1-1. JavaScript module 분리 — 진행함 (2026.12)
+최종본은 화면별 IIFE와 `window.USIMUNKKA` 전역 객체를 통해 기능을 공유했습니다. 빠른 프로젝트에는 실용적이지만 기능이 늘수록 상태 추적이 어려워질 수 있습니다.
 
 개선:
-- `api/`, `state/`, `components/`, `pages/` 단위 ES Module 분리
-- 공통 fetch wrapper에서 timeout/error/CSRF 처리
-- profile, recommendation, room state의 source of truth 명확화
+- [x] 역할별 ES Module 분리 (`core/`, `data/`, `shell/`, `coach/`, `room/`, `recommend/`, `friends/`, `pages/`)
+- [x] 공통 fetch 함수에서 error/CSRF 처리 ([`core/http.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/core/http.js))
+- [ ] 공통 fetch 함수의 timeout 처리
+- [ ] profile, recommendation, room state의 source of truth 명확화
 
 ### 1-2. Design token 정리
 현재 CSS는 미니홈피 콘셉트를 빠르게 구현하기 위해 큰 스타일 파일과 세부 selector가 많습니다.
@@ -20,13 +23,13 @@
 - 버튼/카드/form/modal/NPC panel을 component class로 통합
 - CSS cascade 의존도를 줄이고 responsive rule을 component 단위로 배치
 
-### 1-3. Legacy template 정리
+### 1-3. Legacy template 정리 — 일부 진행함 (2026.12)
 최종 ZIP에는 `frontend/templates/frontend/`와 `frontend/templates/pages/`가 함께 존재하고, legacy route 호환 코드도 남아 있습니다.
 
 개선:
-- 실제 사용 route/template inventory 작성
-- 미사용 template과 legacy view 제거
-- 화면별 URL → view → template → JS/CSS dependency를 문서화
+- [x] 쓰지 않는 template 8개 제거
+- [ ] legacy view와 route 제거
+- [ ] 화면별 URL → view → template → JS/CSS dependency를 문서화
 
 ---
 
@@ -92,7 +95,9 @@ Backend AI 구조는 팀 영역이므로, Frontend에서는 **응답 상태와 �
 
 ---
 
-## 6. 중장기 — Test automation
+## 6. 중장기 — Test automation (일부 시작, 2026.12)
+
+코드를 올릴 때마다 GitHub Actions가 시험을 실행합니다. Playwright 시험은 운동방과 친구 화면의 5개가 있고, 아래의 핵심 시나리오는 아직 남아 있습니다.
 
 ### E2E
 Playwright 기준 핵심 시나리오:
