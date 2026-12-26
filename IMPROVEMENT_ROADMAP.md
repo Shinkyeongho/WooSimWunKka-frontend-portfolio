@@ -11,7 +11,7 @@
 
 개선:
 - [x] 역할별 ES Module 분리 (`core/`, `data/`, `shell/`, `coach/`, `room/`, `recommend/`, `friends/`, `pages/`)
-- [x] 공통 fetch 함수에서 error/CSRF 처리 ([`core/http.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/core/http.js))
+- [x] 공통 fetch 함수에서 error/CSRF 처리 ([`core/http.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/c30432b/frontend/static/assets/js/core/http.js))
 - [ ] 공통 fetch 함수의 timeout 처리
 - [ ] profile, recommendation, room state의 source of truth 명확화
 
@@ -97,7 +97,7 @@ Backend AI 구조는 팀 영역이므로, Frontend에서는 **응답 상태와 �
 
 ## 6. 중장기 — Test automation (일부 시작, 2026.12)
 
-코드를 올릴 때마다 GitHub Actions가 시험을 실행합니다. Playwright 시험은 운동방과 친구 화면의 5개가 있고, 아래의 핵심 시나리오는 아직 남아 있습니다.
+코드를 올릴 때마다 GitHub Actions가 시험을 실행합니다. Playwright 시험은 운동방, 친구, AI 코치 대화창의 7개가 있고, 아래의 핵심 시나리오는 아직 남아 있습니다.
 
 ### E2E
 Playwright 기준 핵심 시나리오:

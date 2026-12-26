@@ -340,8 +340,8 @@ Frontend에서는 다음 경험이 하나의 톤으로 보이도록 연결했습
 
 | 저장소 | 정리한 것 | 확인한 방법 |
 |---|---|---|
-| 이 저장소 [`src/`](src/) | 직접 작성한 데이터 어댑터와 AI 코치 대화창 배치 계산. 저장 위치와 추천 방법을 바꿔 끼울 수 있게 정리 | 원본과 같은 결과인지 비교하는 시험을 포함한 자동 시험 22개 |
-| [WooSimWunKka](https://github.com/Shinkyeongho/WooSimWunKka) | 팀이 함께 만든 서비스 전체. 화면 스크립트를 ES Module 45개로 나누고 문제 8가지 수정 | 원본과의 비교, 자동 시험 71개 |
+| 이 저장소 [`src/`](src/) | 직접 작성한 데이터 어댑터와 AI 코치 대화창 배치 계산. 저장 위치와 추천 방법을 바꿔 끼울 수 있게 정리 | 원본과 같은 결과인지 비교하는 시험을 포함한 자동 시험 23개 |
+| [WooSimWunKka](https://github.com/Shinkyeongho/WooSimWunKka) | 팀이 함께 만든 서비스 전체. 화면 스크립트를 ES Module 45개로 나누고 문제 9가지 수정 | 원본과의 비교, 자동 시험 73개 |
 
 기준과 확인한 내용은 [`docs/refactoring.md`](docs/refactoring.md)에 정리했습니다. 팀원이 만든 코드는 구조를 정리한 것이며, 제 구현으로 주장하지 않습니다.
 
@@ -370,7 +370,7 @@ Frontend에서는 다음 경험이 하나의 톤으로 보이도록 연결했습
 - [ ] API response schema validation 계층 추가
 
 ### Quality
-- [x] 코드를 올릴 때마다 자동 시험 실행 (운동방·친구 화면의 Playwright 시험 5개 포함)
+- [x] 코드를 올릴 때마다 자동 시험 실행 (운동방·친구·AI 코치 화면의 Playwright 시험 7개 포함)
 - [ ] Playwright 기반 E2E 테스트 확대: 추천 → 상세 → 선택 → 지도, 챗봇 open/send/clear
 - [ ] Lighthouse/Web Vitals로 성능과 접근성 기준 수치화
 - [ ] keyboard navigation, focus management, reduced-motion 등 접근성 강화
@@ -425,7 +425,7 @@ WooSimWunKka-Frontend-Portfolio/
 - JavaScript syntax check (`node --check`): **PASS**
 - Secret literal scan: **실제 API Key / DB URL / Token 값 미포함 확인**
 - Automated unit/E2E test suite: **최종 프로젝트에는 미도입** (데모 API용 Django 테스트 파일 1개는 있었으나, 최종본에서 프로필 폼이 바뀐 뒤 함께 갱신하지 못했습니다)
-- 2026.12 리팩토링에서 추가: 이 저장소의 `src/` 시험 22개, WooSimWunKka의 시험 71개. 두 저장소 모두 코드를 올릴 때마다 GitHub Actions가 실행합니다.
+- 2026.12 리팩토링에서 추가: 이 저장소의 `src/` 시험 23개, WooSimWunKka의 시험 73개. 두 저장소 모두 코드를 올릴 때마다 GitHub Actions가 실행합니다.
 
 </details>
 

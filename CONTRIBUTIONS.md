@@ -43,7 +43,7 @@
 | 방 꾸미기 | drag/drop, item/skin UI, level lock 표현 | Frontend interaction 공동 구현 | server persistence/level API | 중~높음 |
 | 공공데이터 출처 | 5개 기관 data provenance ribbon | UI 표현/링크 구성 | 실제 데이터 수집 | 높음 |
 | 배포 | Render, gunicorn, WhiteNoise | 배포 점검 가이드 작성, 배포 진행(팀원 계정 사용) | 배포 계정, 설정 파일 | 높음 |
-| 리팩토링(2026.12) | 직접 작성한 코드 2개(이 저장소 `src/`), 서비스 전체 구조 정리와 문제 8가지 수정(WooSimWunKka) | 구조 정리·시험 추가 (Claude 사용) | 정리하기 전의 팀 코드 | 명확 |
+| 리팩토링(2026.12) | 직접 작성한 코드 2개(이 저장소 `src/`), 서비스 전체 구조 정리와 문제 9가지 수정(WooSimWunKka) | 구조 정리·시험 추가 (Claude 사용) | 정리하기 전의 팀 코드 | 명확 |
 | 발표자료 | 문제→데이터→추천→파이프라인→결과 시각화 | 자료 구성 공동 담당 | 팀 기술 내용 검토 | 높음 |
 | 데이터 파이프라인 | RAW/PROCESSED/DQ/Scheduler | **내 구현으로 주장하지 않음** | 데이터 엔지니어링 담당 | 명확 |
 | 추천 알고리즘 | 규칙 기반 score | **내 구현으로 주장하지 않음** | Backend/팀 | 명확 |

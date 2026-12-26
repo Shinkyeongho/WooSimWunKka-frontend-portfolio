@@ -7,7 +7,7 @@
 | 저장소 | 정리한 것 |
 | --- | --- |
 | 이 저장소 | 직접 작성한 프론트엔드 코드 2개. 데이터 출입구(`api.js`)와 AI 코치 대화창의 배치 계산 |
-| [WooSimWunKka](https://github.com/Shinkyeongho/WooSimWunKka/blob/main/docs/refactoring.md) | 팀이 함께 만든 서비스 전체. 화면을 ES Module로 나누고, 문제 8가지를 고치고, 자동 시험을 추가 |
+| [WooSimWunKka](https://github.com/Shinkyeongho/WooSimWunKka/blob/main/docs/refactoring.md) | 팀이 함께 만든 서비스 전체. 화면을 ES Module로 나누고, 문제 9가지를 고치고, 자동 시험을 추가 |
 
 ## 정리한 기준
 
@@ -53,6 +53,10 @@ const data = createAppData({ store: browserStore(localStorage), recommend: askSe
 
 원본에 있던 숫자(최소 폭 230, 간격 3과 16 등)에는 이름을 붙였습니다. 캐릭터를 끌어서 옮겼을 때의 자리는 팀원이 만든 코드라 넣지 않았습니다.
 
+### 고친 문제
+
+넓은 창에서 연 대화창은 창을 한 번에 좁히면 넓을 때의 크기가 남았습니다. 서비스 화면을 시험용으로 띄워 확인했을 때 폭 2560에서 500으로 줄이면 왼쪽 57px이 잘렸습니다. 좁은 화면에서는 자리와 함께 크기도 CSS에 맡기도록 두 저장소에서 고쳤습니다. 이 경우만 원본과 다르고, 처음부터 좁거나 넓은 화면에서 열 때는 같습니다.
+
 ## 같은 동작인지 확인한 방법
 
 원본을 [`tests/original/`](../tests/original/)에 그대로 두고, 같은 입력을 원본과 정리한 코드에 넣어 비교합니다.
@@ -75,8 +79,7 @@ npm test
 
 ## 알아 둘 것
 
-- 이 저장소의 `src/`는 발췌해서 정리한 코드이고, 서비스 화면은 없습니다. 실제 화면에서 쓰는 코드는 WooSimWunKka의 [`data/api.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/data/api.js)와 [`coach/panel_layout.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/6062d93/frontend/static/assets/js/coach/panel_layout.js)입니다.
+- 이 저장소의 `src/`는 발췌해서 정리한 코드이고, 서비스 화면은 없습니다. 실제 화면에서 쓰는 코드는 WooSimWunKka의 [`data/api.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/c30432b/frontend/static/assets/js/data/api.js)와 [`coach/panel_layout.js`](https://github.com/Shinkyeongho/WooSimWunKka/blob/c30432b/frontend/static/assets/js/coach/panel_layout.js)입니다.
 - 두 저장소의 데이터 출입구는 범위가 다릅니다. 서비스에서는 친구 추가, 운동 기록, 추천이 서버로 옮겨져 쓰지 않는 함수를 뺐고, 여기에는 원본의 함수가 모두 있습니다.
-- 넓은 창에서 대화창을 연 채 창을 좁히면 계산한 폭이 남아, 대화창 왼쪽이 화면 밖으로 나갈 수 있습니다(폭 1920에서 500으로 줄이면 78px). 원본에도 있는 문제라 구조 정리와 섞지 않고 적어 둡니다.
-- 프로필 지역 필터는 서버(Django)와 함께 움직이는 코드라 WooSimWunKka의 [`demo/`](https://github.com/Shinkyeongho/WooSimWunKka/tree/6062d93/frontend/demo)에서 정리했습니다. 최종본에서 실패하던 시험 9개도 그곳에서 고쳐 15개가 모두 통과합니다.
+- 프로필 지역 필터는 서버(Django)와 함께 움직이는 코드라 WooSimWunKka의 [`demo/`](https://github.com/Shinkyeongho/WooSimWunKka/tree/c30432b/frontend/demo)에서 정리했습니다. 최종본에서 실패하던 시험 9개도 그곳에서 고쳐 15개가 모두 통과합니다.
 - `snippets/`는 팀 최종본의 모습을 보여 주는 발췌라 고치지 않았습니다. 정리한 뒤의 파일은 [`snippets/README.md`](../snippets/README.md)에 적었습니다.
