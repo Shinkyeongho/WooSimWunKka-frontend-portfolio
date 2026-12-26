@@ -21,8 +21,11 @@ export const fakeView = ({ width, height, scrollbar = 0 }) => ({
 
 const elementAt = rect => ({ getBoundingClientRect: () => rect });
 
-export const fakeCoach = ({ shellRight, launcherTop, hidden = false, style = {} }) => ({
-  panel: { hidden, style: { ...style } },
+/** 아무 자리도 정하지 않은 스타일. 브라우저처럼 빈 글자로 시작한다. */
+export const noStyle = () => ({ left: "", right: "", top: "", bottom: "", width: "", maxWidth: "", height: "" });
+
+export const fakeCoach = ({ shellRight, launcherTop, hidden = false }) => ({
+  panel: { hidden, style: noStyle() },
   shell: elementAt({ right: shellRight }),
   launcher: elementAt({ top: launcherTop }),
 });

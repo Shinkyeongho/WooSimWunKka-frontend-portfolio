@@ -14,8 +14,8 @@ const MIN_HEIGHT = 300;
 const TOP_MARGIN = 12;
 const WANTED_HEIGHT = { min: 372, max: 410, ofWindow: 0.5 };
 
-// 좁은 화면은 CSS에 적어 둔 자리(오른쪽 고정)를 쓴다.
-const CSS_PLACE = { left: "", right: "", top: "", bottom: "" };
+// 좁은 화면은 CSS에 적어 둔 자리(오른쪽 고정)를 쓴다. 넓은 화면에서 계산해 둔 크기도 함께 지운다.
+const CSS_PLACE = { left: "", right: "", top: "", bottom: "", width: "", maxWidth: "", height: "" };
 // 옆에 남는 폭이 모자라면 정해진 폭으로 오른쪽에 붙인다.
 const RIGHT_EDGE = { left: "auto", right: "8px", width: "278px", maxWidth: "calc(100vw - 16px)" };
 
